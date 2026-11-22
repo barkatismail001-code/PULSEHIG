@@ -2,7 +2,7 @@ CREATE OR REPLACE FUNCTION public.is_admin()
 RETURNS boolean AS $$
 BEGIN
   RETURN (
-    auth.uid() = 'YOUR_ADMIN_UID_HERE'::uuid
+    auth.uid() = '36ad5a92-9277-44b5-a068-b33d0c6bb6d9'::uuid
   );
 END;
 $$ LANGUAGE plpgsql SECURITY DEFINER SET search_path = public;
