@@ -1,4 +1,4 @@
-/* TechPulse — shared site script: layout, live-news ticker, data access, helpers.
+﻿/* TechPulse — shared site script: layout, live-news ticker, data access, helpers.
    Load order on every page: config.js, render.js, site.js (all deferred). */
 (function () {
   'use strict';
@@ -159,6 +159,10 @@
   }
 
   TP.getNews = function () {
+    return fetch('/data/news.json').then(function(r){ return r.ok ? r.json() : []; }).catch(function(){ return []; });
+  };
+  /*
+  TP.getNews_OLD_LIVE_API = function () {
     var fresh = cacheGet('news', NEWS_TTL);
     if (fresh) return Promise.resolve(fresh);
     if (_newsFlight) return _newsFlight;
@@ -190,6 +194,7 @@
     return _newsFlight;
   };
 
+  */
   var NEWS_PAGES = { 'home': true, 'news': true };
 
   /* ---------- Layout: header with drop-down menus, footer ---------- */
@@ -200,7 +205,7 @@
       '<input type="hidden" name="subject" value="TechPulse newsletter signup">' +
       '<input type="hidden" name="from_name" value="TechPulse Newsletter">' +
       '<input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" style="display:none">' +
-      '<div class="tp-nl-row"><input type="email" name="email" required autocomplete="email" placeholder="you@example.com" aria-label="Email address">' +
+      '<div style="font-size:12px;margin-bottom:8px;text-align:left;"><input type="checkbox" name="gdpr_consent" required id="nl-gdpr"><label for="nl-gdpr">I agree to the <a href="/privacy-policy.html" target="_blank">Privacy Policy</a>.</label></div><div class="tp-nl-row"><input type="email" name="email" required autocomplete="email" placeholder="you@example.com" aria-label="Email address">' +
       '<button type="submit">Subscribe</button></div>' +
       '<small>We only use your email to send new guides.</small><p class="tp-nl-status" aria-live="polite"></p></form>';
   }
@@ -400,6 +405,7 @@
 
   /* ---------- Analytics (GA4) ---------- */
   function analytics() {
+    if (localStorage.getItem('cookie_consent') !== 'accepted') return; // أضيف بواسطة سكربت الحماية
     if (!C.GA_ID || /^(localhost|127\.)/.test(location.hostname) || document.body.getAttribute('data-page') === 'admin') return;
     var s = document.createElement('script');
     s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + C.GA_ID;
@@ -410,10 +416,41 @@
     window.gtag('config', C.GA_ID, { anonymize_ip: true });
   }
 
+  /* ---------- Cookie Consent (GDPR) ---------- */
+  function initCookieConsent() {
+    var consent = localStorage.getItem('cookie_consent');
+    if (consent === 'accepted') { analytics(); return; }
+    if (consent === 'rejected') { return; }
+    var banner = document.createElement('div');
+    banner.innerHTML = '<div style="position:fixed;bottom:0;left:0;right:0;background:#1a1a1a;color:#fff;padding:15px;text-align:center;z-index:9999;font-family:sans-serif;display:flex;justify-content:center;align-items:center;gap:15px;flex-wrap:wrap;font-size:14px;box-shadow:0 -2px 10px rgba(0,0,0,0.5);">' +
+      '<span>We use cookies to analyze traffic and improve your experience. By clicking "Accept", you agree to our use of cookies.</span>' +
+      '<button id="accept-cookies" style="background:#4CAF50;color:#fff;border:none;padding:8px 16px;cursor:pointer;border-radius:4px;font-weight:bold;">Accept</button>' +
+      '<button id="reject-cookies" style="background:#555;color:#fff;border:none;padding:8px 16px;cursor:pointer;border-radius:4px;">Reject</button>' +
+      '</div>';
+    document.body.appendChild(banner);
+    document.getElementById('accept-cookies').onclick = function() {
+      localStorage.setItem('cookie_consent', 'accepted');
+      banner.remove();
+      analytics();
+    };
+    document.getElementById('reject-cookies').onclick = function() {
+      localStorage.setItem('cookie_consent', 'rejected');
+      banner.remove();
+    };
+  }
+
   layout();
+  /* Back to Top */
+  var btt = document.createElement('button');
+  btt.innerHTML = '↑';
+  btt.style.cssText = 'position:fixed;bottom:20px;right:20px;z-index:999;display:none;width:40px;height:40px;border-radius:50%;background:#333;color:#fff;border:none;cursor:pointer;font-size:20px;box-shadow:0 2px 5px rgba(0,0,0,0.3);';
+  btt.setAttribute('aria-label', 'Back to top');
+  document.body.appendChild(btt);
+  window.addEventListener('scroll', function() { btt.style.display = window.scrollY > 300 ? 'block' : 'none'; });
+  btt.addEventListener('click', function() { window.scrollTo({ top: 0, behavior: 'smooth' }); });
   theme();
   ticker();
-  analytics();
+  initCookieConsent();
 
   var body = document.body;
   TP.trackPageView();
@@ -423,3 +460,5 @@
     TP.initSidebar(body.getAttribute('data-slug'));
   }
 })();
+
+

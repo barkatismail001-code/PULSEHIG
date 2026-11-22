@@ -1,4 +1,4 @@
-/* TechPulse — the ONLY place to edit site settings.
+﻿/* TechPulse â€” the ONLY place to edit site settings.
    Used by the website, the admin page and scripts/build-feeds.mjs. */
 (function (root, factory) {
   var cfg = factory();
@@ -13,8 +13,8 @@
     SUPABASE_URL: 'https://cescfarawvpzmilteufq.supabase.co',
     SUPABASE_KEY: 'sb_publishable_OK1bvVPK50JpOlxaNMVQeg_dTKo3Dru',
 
-    // Same e-mail as in sql/setup.sql (function is_admin).
-    ADMIN_EMAIL: 'barkatismail001@gmail.com',
+    ADMIN_UID: 'ضع_الـ_UID_هنا_من_Supabase', // <-- ضع UID المدير هنا
+    
 
     GA_ID: 'G-FZY178VSH5',
     // Web3Forms access key (contact form + newsletter sign-ups arrive in your inbox)
@@ -23,7 +23,7 @@
 
     // Top-level topics (navigation + category pages). Sub-topics are free text saved on each article.
     CATEGORIES: [
-      { name: 'Home Repair',    slug: 'home-repair',  icon: '🏠',
+      { name: 'Home Repair',    slug: 'home-repair',  icon: 'ًںڈ ',
         desc: 'Step-by-step fixes for plumbing, electrical, heating and cooling, appliances and everyday household problems.',
         subs: ['Plumbing', 'Electrical', 'Heating & Cooling', 'Appliances', 'Walls & Floors'] },
       { name: 'Smart Tech',     slug: 'smart-tech',   icon: '🔌',
@@ -52,3 +52,5 @@
     SAFETY: ['Low', 'Medium', 'High']
   };
 });
+
+

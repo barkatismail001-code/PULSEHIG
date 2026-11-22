@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
   <meta charset="UTF-8">
@@ -34,9 +34,9 @@
       </div>
 
       <div class="adm-tabs" role="tablist">
-        <button type="button" data-tab="write" class="active">✍️ Write</button>
-        <button type="button" data-tab="list">📚 Articles</button>
-        <button type="button" data-tab="facts">💡 Did you know</button>
+        <button type="button" data-tab="write" class="active">âœچï¸ڈ Write</button>
+        <button type="button" data-tab="list">ًں“ڑ Articles</button>
+        <button type="button" data-tab="facts">ًں’، Did you know</button>
       </div>
 
       <!-- ===== WRITE ===== -->
@@ -60,7 +60,7 @@
           <div><label for="author">Author</label><input type="text" id="author" maxlength="60" value="TechPulse"></div>
         </div>
 
-        <label for="excerpt">Short summary — shown on cards and in Google <small id="excerptCount"></small></label>
+        <label for="excerpt">Short summary â€” shown on cards and in Google <small id="excerptCount"></small></label>
         <textarea id="excerpt" rows="2" maxlength="200" placeholder="One clear sentence: what problem this guide solves (about 150 characters)"></textarea>
 
         <label for="tags">Tags (comma separated, at least 3)</label>
@@ -73,8 +73,8 @@
             <div><label for="safety">Safety level</label><select id="safety"></select></div>
           </div>
           <div class="adm-row">
-            <div><label for="timeEst">Estimated time</label><input type="text" id="timeEst" maxlength="40" placeholder="e.g. 30–45 min"></div>
-            <div><label for="costEst">Estimated cost</label><input type="text" id="costEst" maxlength="40" placeholder="e.g. $10–$25"></div>
+            <div><label for="timeEst">Estimated time</label><input type="text" id="timeEst" maxlength="40" placeholder="e.g. 30â€“45 min"></div>
+            <div><label for="costEst">Estimated cost</label><input type="text" id="costEst" maxlength="40" placeholder="e.g. $10â€“$25"></div>
           </div>
           <div class="adm-row">
             <div><label for="toolsList">Tools required <small>(one per line)</small></label><textarea id="toolsList" rows="4" placeholder="Multimeter&#10;10 mm socket"></textarea></div>
@@ -82,14 +82,14 @@
           </div>
         </fieldset>
 
-        <label for="videoUrl">YouTube video (optional — loads only when the visitor presses play)</label>
-        <input type="text" id="videoUrl" maxlength="200" placeholder="https://www.youtube.com/watch?v=…">
+        <label for="videoUrl">YouTube video (optional â€” loads only when the visitor presses play)</label>
+        <input type="text" id="videoUrl" maxlength="200" placeholder="https://www.youtube.com/watch?v=â€¦">
 
         <fieldset class="adm-fs" id="reviewBox" hidden>
           <legend>Review box</legend>
           <div class="adm-row">
-            <div><label for="rating">Rating (0–5, e.g. 4.5)</label><input type="text" id="rating" maxlength="3" placeholder="4.5"></div>
-            <div><label for="verdict">Verdict (one or two sentences)</label><input type="text" id="verdict" maxlength="400" placeholder="Buy it if… skip it if…"></div>
+            <div><label for="rating">Rating (0â€“5, e.g. 4.5)</label><input type="text" id="rating" maxlength="3" placeholder="4.5"></div>
+            <div><label for="verdict">Verdict (one or two sentences)</label><input type="text" id="verdict" maxlength="400" placeholder="Buy it ifâ€¦ skip it ifâ€¦"></div>
           </div>
           <div class="adm-row">
             <div><label for="pros">Pros <small>(one per line)</small></label><textarea id="pros" rows="4"></textarea></div>
@@ -102,11 +102,11 @@
           <div id="coverBox" class="adm-drop">No cover yet</div>
           <div style="flex:1;min-width:220px">
             <input type="file" id="coverFile" accept="image/*" hidden>
-            <button type="button" class="adm-mini" id="coverBtn">Choose cover image…</button>
+            <button type="button" class="adm-mini" id="coverBtn">Choose cover imageâ€¦</button>
             <button type="button" class="adm-mini danger" id="coverRemove" hidden>Remove</button>
             <label for="coverAlt">Cover description (alt text)</label>
             <input type="text" id="coverAlt" maxlength="160" placeholder="What the picture shows">
-            <small class="hint">Any image type works. It is converted automatically to WebP at 1200×630 (about 120 KB or less), without cropping.</small>
+            <small class="hint">Any image type works. It is converted automatically to WebP at 1200أ—630 (about 120 KB or less), without cropping.</small>
           </div>
         </div>
 
@@ -116,17 +116,17 @@
           <button type="button" data-act="h3" title="Sub-heading">H3</button>
           <button type="button" data-act="bold" title="Bold"><b>B</b></button>
           <button type="button" data-act="italic" title="Italic"><i>I</i></button>
-          <button type="button" data-act="ul" title="Bullet list">• List</button>
+          <button type="button" data-act="ul" title="Bullet list">â€¢ List</button>
           <button type="button" data-act="ol" title="Numbered steps">1. Steps</button>
-          <button type="button" data-act="link" title="Link">🔗 Link</button>
+          <button type="button" data-act="link" title="Link">ًں”— Link</button>
           <button type="button" data-act="code" title="Code block">{ } Code</button>
-          <button type="button" data-act="warn" title="Warning box">⚠️ Warning</button>
-          <button type="button" data-act="tip" title="Tip box">💡 Tip</button>
-          <button type="button" data-act="table" title="Table">▦ Table</button>
-          <button type="button" data-act="image" title="Upload and insert images">🖼 Image</button>
+          <button type="button" data-act="warn" title="Warning box">âڑ ï¸ڈ Warning</button>
+          <button type="button" data-act="tip" title="Tip box">ًں’، Tip</button>
+          <button type="button" data-act="table" title="Table">â–¦ Table</button>
+          <button type="button" data-act="image" title="Upload and insert images">ًں–¼ Image</button>
           <span class="sep"></span>
-          <select id="tplSel" title="Insert an outline"><option value="">📋 Template…</option><option value="repair">Repair guide</option><option value="diagnosis">Diagnosis (symptom → fix)</option><option value="project">ESP32 / electronics project</option><option value="review">Product review</option></select>
-          <button type="button" data-act="preview" id="previewBtn">👁 Preview</button>
+          <select id="tplSel" title="Insert an outline"><option value="">ًں“‹ Templateâ€¦</option><option value="repair">Repair guide</option><option value="diagnosis">Diagnosis (symptom â†’ fix)</option><option value="project">ESP32 / electronics project</option><option value="review">Product review</option></select>
+          <button type="button" data-act="preview" id="previewBtn">ًں‘پ Preview</button>
         </div>
         <input type="file" id="imgFile" accept="image/*,.heic,.heif,.avif" multiple hidden>
         <textarea id="content" placeholder="Write here. Paste or drop photos straight into the text to upload them."></textarea>
@@ -138,11 +138,11 @@
 **bold**   *italic*   `inline code`
 - bullet item               1. numbered step
 [link text](https://example.com)
-![Describe the photo](https://…image-url)      ← use the 🖼 button instead
+![Describe the photo](https://â€¦image-url)      â†گ use the ًں–¼ button instead
 &gt; **Warning:** text         &gt; **Tip:** text         &gt; **Note:** text
 | Part | Value |
 |------|-------|
-| Resistor | 220 Ω |
+| Resistor | 220 خ© |
 ```cpp
 digitalWrite(2, HIGH);
 ```</pre>
@@ -164,7 +164,7 @@ digitalWrite(2, HIGH);
       <!-- ===== LIST ===== -->
       <section id="tab-list" class="adm-card" hidden>
         <div class="adm-row">
-          <div><input type="text" id="listSearch" placeholder="Search by title…"></div>
+          <div><input type="text" id="listSearch" placeholder="Search by titleâ€¦"></div>
           <div><select id="listFilter"><option value="">All</option><option value="pub">Published</option><option value="draft">Drafts</option></select></div>
         </div>
         <div class="adm-list" id="listBox"></div>
@@ -172,9 +172,9 @@ digitalWrite(2, HIGH);
 
       <!-- ===== FACTS ===== -->
       <section id="tab-facts" class="adm-card" hidden>
-        <p class="hint">Short, true facts shown in the “Did you know?” box on the home page (one is picked each day).</p>
+        <p class="hint">Short, true facts shown in the â€œDid you know?â€‌ box on the home page (one is picked each day).</p>
         <label for="factText">New fact</label>
-        <textarea id="factText" rows="2" maxlength="400" placeholder="A short, accurate fact (10–400 characters)"></textarea>
+        <textarea id="factText" rows="2" maxlength="400" placeholder="A short, accurate fact (10â€“400 characters)"></textarea>
         <div class="adm-actions"><button type="button" class="btn-primary" id="factAdd">Add fact</button></div>
         <div class="adm-msg" id="factMsg" hidden></div>
         <div class="adm-list" id="factList"></div>
@@ -183,10 +183,12 @@ digitalWrite(2, HIGH);
   </main>
 
   <div id="tp-footer"></div>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.58.0"></script>
-  <script src="/js/config.js?v=6e0b38d8" defer></script>
+  <script src="/js/supabase.min.js"></script>
+  <script src="/js/config.js?v=c884ae58" defer></script>
   <script src="/js/render.js?v=3c63cfe1" defer></script>
-  <script src="/js/site.js?v=1a0dfd23" defer></script>
-  <script src="/js/admin.js?v=bc5e40e9" defer></script>
+  <script src="/js/site.js?v=17daa93d" defer></script>
+  <script src="/js/admin.js?v=6415b1a1" defer></script>
 </body>
 </html>
+
+

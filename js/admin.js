@@ -1,4 +1,4 @@
-/* TechPulse admin: sign-in, article editor (images, preview, checklist), article list, facts. */
+﻿/* TechPulse admin: sign-in, article editor (images, preview, checklist), article list, facts. */
 (function () {
   'use strict';
   var TP = window.TP, R = TP.R, C = TP.C, $ = TP.$;
@@ -10,8 +10,8 @@
 
   function msg(el, type, html) { el.className = 'adm-msg ' + type; el.innerHTML = html; el.hidden = false; }
   function isAdmin(u) {
-    if (!u || !u.email) return false;
-    return u.email.trim().toLowerCase() === String(C.ADMIN_EMAIL || '').trim().toLowerCase();
+    if (!u || !u.id) return false;
+    return u.id === String(C.ADMIN_UID || '').trim();
   }
   function lines(v) { return String(v || '').split('\n').map(function (x) { return x.trim(); }).filter(Boolean).slice(0, 30); }
   function opts(list, blank) {
@@ -583,3 +583,4 @@
 
   boot();
 })();
+

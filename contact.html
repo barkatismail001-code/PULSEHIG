@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
   <meta charset="UTF-8">
@@ -31,7 +31,7 @@
       <h1>Contact us</h1>
       <p>Questions, corrections or ideas for a guide? Send a message or email <a href="mailto:contact@pulsehig.com">contact@pulsehig.com</a>.</p>
       <form class="contact-form" id="contactForm" method="POST" action="https://api.web3forms.com/submit" style="margin-top:20px">
-        <input type="hidden" name="access_key" value="3cdd18de-34b1-42eb-bdc8-773a77f36f92">
+        <input type="hidden" name="access_key" value="" data-read-from-config="true">
         <input type="hidden" name="subject" value="New message from TechPulse website">
         <input type="hidden" name="from_name" value="TechPulse Contact Form">
         <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" style="display:none">
@@ -51,11 +51,11 @@
       var f = document.getElementById('contactForm'), s = document.getElementById('contactStatus');
       f.addEventListener('submit', function (e) {
         e.preventDefault();
-        var b = f.querySelector('button'); b.disabled = true; s.textContent = 'Sending…';
+        var b = f.querySelector('button'); b.disabled = true; s.textContent = 'Sending...';
         fetch(f.action, { method: 'POST', body: new FormData(f), headers: { Accept: 'application/json' } })
           .then(function (r) { return r.json(); })
           .then(function (d) {
-            if (d.success) { s.textContent = '✓ Thanks! Your message has been sent.'; f.reset(); }
+            if (d.success) { s.textContent = 'âœ“ Thanks! Your message has been sent.'; f.reset(); }
             else { s.textContent = 'Could not send. Please email contact@pulsehig.com.'; }
           })
           .catch(function () { s.textContent = 'Could not send. Please email contact@pulsehig.com.'; })
@@ -64,8 +64,10 @@
     })();
   </script>
   <div id="tp-footer"></div>
-  <script src="/js/config.js?v=6e0b38d8" defer></script>
+  <script src="/js/config.js?v=c884ae58" defer></script>
   <script src="/js/render.js?v=3c63cfe1" defer></script>
-  <script src="/js/site.js?v=1a0dfd23" defer></script>
-</body>
+  <script src="/js/site.js?v=17daa93d" defer></script>
+<script>document.addEventListener("DOMContentLoaded",function(){var k=document.getElementById("web3forms-key");if(k&&window.TP_CONFIG)k.value=window.TP_CONFIG.FORM_KEY;});</script>`n</body>
 </html>
+
+

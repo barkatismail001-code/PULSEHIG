@@ -1,4 +1,19 @@
-// TechPulse — pre-publish checks
+import { execSync } from 'node:child_process';
+console.log('\n0. JavaScript Syntax Check');
+const jsFiles = fs.readdirSync('./js').filter(f => f.endsWith('.js') && !f.includes('.min.'));
+let jsFailed = false;
+jsFiles.forEach(file => {
+  try {
+    execSync(`node --check ./js/${file}`, { stdio: 'pipe' });
+    console.log(`  âœ… js/${file}`);
+  } catch (e) {
+    console.log(`  â‌Œ js/${file} - ${e.message}`);
+    jsFailed = true;
+  }
+});
+if (jsFailed) process.exit(1);
+
+// TechPulse â€” pre-publish checks
 // Runs automatically in GitHub Actions after build-feeds.mjs.
 // Also runnable locally: node scripts/checks.mjs
 //
@@ -18,22 +33,22 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
 let passed = 0, warned = 0, failed = 0;
 
-function ok(msg)   { console.log('  ✅ ' + msg); passed++; }
-function warn(msg) { console.warn('  ⚠️  ' + msg); warned++; }
-function fail(msg) { console.error('  ❌ ' + msg); failed++; }
+function ok(msg)   { console.log('  âœ… ' + msg); passed++; }
+function warn(msg) { console.warn('  âڑ ï¸ڈ  ' + msg); warned++; }
+function fail(msg) { console.error('  â‌Œ ' + msg); failed++; }
 
 function fileExists(rel) { return fs.existsSync(path.join(ROOT, rel)); }
 function readFile(rel)   { return fs.readFileSync(path.join(ROOT, rel), 'utf8'); }
 function fileSize(rel)   { return fs.statSync(path.join(ROOT, rel)).size; }
 
-// ── Helpers ─────────────────────────────────────────────────────────────────
+// â”€â”€ Helpers â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 function checkHtml(rel) {
   if (!fileExists(rel)) return null;
   return readFile(rel);
 }
 
-// ── 1. Required files exist ──────────────────────────────────────────────────
+// â”€â”€ 1. Required files exist â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 console.log('\n1. Required files');
 const REQUIRED = [
   'index.html', 'sitemap.xml', 'rss.xml', 'robots.txt', 'favicon.ico',
@@ -47,7 +62,7 @@ for (const f of REQUIRED) {
   fileExists(f) ? ok(f) : fail('Missing: ' + f);
 }
 
-// ── 2. Sitemap ───────────────────────────────────────────────────────────────
+// â”€â”€ 2. Sitemap â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 console.log('\n2. Sitemap');
 if (fileExists('sitemap.xml')) {
   const sm = readFile('sitemap.xml');
@@ -64,7 +79,7 @@ if (fileExists('sitemap.xml')) {
   fail('sitemap.xml not found');
 }
 
-// ── 3. RSS ──────────────────────────────────────────────────────────────────
+// â”€â”€ 3. RSS â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 console.log('\n3. RSS feed');
 if (fileExists('rss.xml')) {
   const rss = readFile('rss.xml');
@@ -77,7 +92,7 @@ if (fileExists('rss.xml')) {
   warn('rss.xml not found (expected after first real build)');
 }
 
-// ── 4. robots.txt ───────────────────────────────────────────────────────────
+// â”€â”€ 4. robots.txt â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 console.log('\n4. robots.txt');
 if (fileExists('robots.txt')) {
   const rb = readFile('robots.txt');
@@ -88,7 +103,7 @@ if (fileExists('robots.txt')) {
   else fail('robots.txt blocks all pages with a root Disallow: / directive');
 }
 
-// ── 5. Category pages ────────────────────────────────────────────────────────
+// â”€â”€ 5. Category pages â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 console.log('\n5. Category pages');
 for (const c of CFG.CATEGORIES) {
   const rel = `c/${c.slug}.html`;
@@ -100,7 +115,7 @@ for (const c of CFG.CATEGORIES) {
   else fail(`c/${c.slug}.html missing meta description`);
 }
 
-// ── 6. Index page ────────────────────────────────────────────────────────────
+// â”€â”€ 6. Index page â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 console.log('\n6. index.html');
 const idx = checkHtml('index.html');
 if (idx) {
@@ -114,13 +129,13 @@ if (idx) {
   else fail('index.html loads resources over HTTP (mixed content)');
 }
 
-// ── 7. Article pages (sample check) ─────────────────────────────────────────
+// â”€â”€ 7. Article pages (sample check) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 console.log('\n7. Article pages');
 const aDir = path.join(ROOT, 'a');
 if (fs.existsSync(aDir)) {
   const files = fs.readdirSync(aDir).filter(f => f.endsWith('.html'));
   if (files.length === 0) {
-    warn('No article pages built yet (a/ is empty) — this is expected before the first real build');
+    warn('No article pages built yet (a/ is empty) â€” this is expected before the first real build');
   } else {
     ok(files.length + ' article page(s) found');
     // Spot-check the first 5 articles
@@ -143,13 +158,13 @@ if (fs.existsSync(aDir)) {
     if (artFail > 0) fail(artFail + ' article(s) failed spot-check');
   }
 } else {
-  warn('a/ directory does not exist — expected after first full build');
+  warn('a/ directory does not exist â€” expected after first full build');
 }
 
-// ── 8. File sizes ────────────────────────────────────────────────────────────
+// â”€â”€ 8. File sizes â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 console.log('\n8. Asset sizes');
 const SIZE_LIMITS = {
-  'favicon.ico':         20  * 1024,   // 20 KB  (was 165 KB — now fixed)
+  'favicon.ico':         20  * 1024,   // 20 KB  (was 165 KB â€” now fixed)
   'css/style.css':       120 * 1024,   // 120 KB
   'css/extra.css':       60  * 1024,   // 60 KB
   'js/site.js':          80  * 1024,   // 80 KB
@@ -161,10 +176,10 @@ for (const [rel, limit] of Object.entries(SIZE_LIMITS)) {
   const size = fileSize(rel);
   const kb = Math.round(size / 1024);
   if (size <= limit) ok(`${rel}: ${kb} KB (within ${Math.round(limit/1024)} KB limit)`);
-  else warn(`${rel}: ${kb} KB — over recommended ${Math.round(limit/1024)} KB`);
+  else warn(`${rel}: ${kb} KB â€” over recommended ${Math.round(limit/1024)} KB`);
 }
 
-// ── 9. CNAME ─────────────────────────────────────────────────────────────────
+// â”€â”€ 9. CNAME â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 console.log('\n9. CNAME');
 if (fileExists('CNAME')) {
   const cname = readFile('CNAME').trim();
@@ -173,7 +188,7 @@ if (fileExists('CNAME')) {
   else warn(`CNAME (${cname}) does not match SITE_URL host (${cfgHost})`);
 }
 
-// ── 10. No secrets in client-visible files ───────────────────────────────────
+// â”€â”€ 10. No secrets in client-visible files â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 console.log('\n10. Secret scan');
 const CLIENT_JS = ['js/config.js', 'js/site.js', 'js/admin.js', 'js/render.js', 'js/home.js'];
 const SECRET_PATTERNS = [
@@ -186,14 +201,14 @@ for (const f of CLIENT_JS) {
   const src = readFile(f);
   for (const pat of SECRET_PATTERNS) {
     if (pat.test(src)) {
-      fail(`Possible secret found in ${f} — do not commit service_role or private keys`);
+      fail(`Possible secret found in ${f} â€” do not commit service_role or private keys`);
       secretsOk = false;
     }
   }
 }
 if (secretsOk) ok('No obvious secrets found in client-side JS');
 
-// ── 11. Page-view analytics wiring ──────────────────────────────────────────
+// â”€â”€ 11. Page-view analytics wiring â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 console.log('\n11. Page-view analytics');
 if (fileExists('sql/migrations/004_page_views.sql')) {
   const migration = readFile('sql/migrations/004_page_views.sql');
@@ -208,7 +223,7 @@ const siteJs = fileExists('js/site.js') ? readFile('js/site.js') : '';
 if (siteJs.includes('TP.trackPageView') && siteJs.includes('rpc/increment_page_view')) ok('Public pages are wired to page-view RPC');
 else fail('Public page-view tracking is not wired in js/site.js');
 
-// ── 12. npm test entry point ──────────────────────────────────────────────────
+// â”€â”€ 12. npm test entry point â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 console.log('\n12. Test command');
 if (fileExists('package.json')) {
   try {
@@ -218,8 +233,8 @@ if (fileExists('package.json')) {
   } catch (e) { fail('package.json is invalid JSON'); }
 }
 
-// ── Summary ──────────────────────────────────────────────────────────────────
-console.log('\n' + '─'.repeat(60));
+// â”€â”€ Summary â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+console.log('\n' + 'â”€'.repeat(60));
 console.log(`Results: ${passed} passed  |  ${warned} warnings  |  ${failed} failed`);
 if (failed > 0) {
   console.error('\nBuild blocked: ' + failed + ' critical check(s) failed. Fix the issues above.');
@@ -227,5 +242,6 @@ if (failed > 0) {
 } else if (warned > 0) {
   console.log('\nBuild can proceed. Review the warnings above when you have a moment.');
 } else {
-  console.log('\nAll checks passed. 🎉');
+  console.log('\nAll checks passed. ًںژ‰');
 }
+

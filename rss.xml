@@ -1,2 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0"><channel><title>TechPulse</title><link>https://pulsehig.com/</link><description>Practical guides for home repair, ESP32 projects, electronics, car care and everyday tech.</description><language>en</language></channel></rss>
+<rss version="2.0">
+  <channel>
+    <title>TechPulse</title>
+    <link>https://pulsehig.com/</link>
+    <description>Practical guides for home repair, ESP32 projects, electronics, car care and everyday tech.</description>
+    <language>en</language>
+    <lastBuildDate>Sun, 22 Nov 2026 21:11:40 GMT</lastBuildDate>
+    <item>
+      <title>Build a Smart ESP32 Water Leak Detector for Under $12</title>
+      <link>https://pulsehig.com/a/build-a-smart-esp32-water-leak-detector-for-under-12.html</link>
+      <guid isPermaLink="true">https://pulsehig.com/a/build-a-smart-esp32-water-leak-detector-for-under-12.html</guid>
+      <pubDate>Fri, 20 Nov 2026 13:58:16 GMT</pubDate>
+      <category>Smart Tech</category>
+      <description>Prevent costly home water damage by building a Wi-Fi ESP32 water leak detector with instant phone alerts and an audible alarm in under 45 minutes.</description>
+    </item>
+  </channel>
+</rss>
