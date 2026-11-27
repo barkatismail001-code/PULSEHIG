@@ -1,4 +1,4 @@
-name: Build pages
+name: Build and deploy site
 
 on:
   schedule:
@@ -6,23 +6,22 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths:
-      - 'js/config.js'
-      - 'js/render.js'
-      - 'scripts/build-feeds.mjs'
-      - 'css/**'
-      - '.github/workflows/build.yml'
 
 permissions:
-  contents: write
+  contents: read
+  pages: write
+  id-token: write
 
 concurrency:
-  group: build-pages
-  cancel-in-progress: false
+  group: pages
+  cancel-in-progress: true
 
 jobs:
-  build:
+  deploy:
     runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
 
@@ -30,26 +29,18 @@ jobs:
         with:
           node-version: 20
 
-      # a/<slug>.html for every published article + c/*.html + sitemap.xml + rss.xml
       - name: Build pages from Supabase
         run: node scripts/build-feeds.mjs
 
       - name: Pre-publish checks
         run: node scripts/checks.mjs
 
-      - name: Commit generated files
-        run: |
-          git config user.name  "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A
-          if git diff --cached --quiet; then
-            echo "Nothing changed."
-          else
-            git commit -m "Build pages (static articles, sitemap, rss)"
-            git push
-          fi
+      - uses: actions/configure-pages@v5
 
-      - name: Trigger Pages deployment
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: gh api -X POST repos/${{ github.repository }}/pages/builds || true
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4
