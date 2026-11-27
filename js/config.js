@@ -13,7 +13,7 @@
     SUPABASE_URL: 'https://cescfarawvpzmilteufq.supabase.co',
     SUPABASE_KEY: 'sb_publishable_OK1bvVPK50JpOlxaNMVQeg_dTKo3Dru',
 
-    ADMIN_UID: 'ضع_الـ_UID_هنا_من_Supabase', // <-- ضع UID المدير هنا
+    ADMIN_UID: '36e3a7de-4718-4a94-81d8-130cbdd49ff5', // <-- ضع UID المدير هنا
     
 
     GA_ID: 'G-FZY178VSH5',
