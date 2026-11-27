@@ -48,3 +48,8 @@ jobs:
             git commit -m "Build pages (static articles, sitemap, rss)"
             git push
           fi
+
+      - name: Trigger Pages deployment
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST repos/${{ github.repository }}/pages/builds || true
