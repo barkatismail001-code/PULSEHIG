@@ -7,9 +7,6 @@
   var slugTouched = false, dirty = false, listRows = [], timer;
   var DRAFT_KEY = 'tp_admin_draft';
   var SAFETY_TOPICS = ['Home Repair', 'Smart Tech', 'Auto'];
-  // ===== TEMPORARY EMERGENCY LOGIN =====
-var EMERGENCY_EMAIL = "your-email@example.com";
-var EMERGENCY_PASSWORD = "YourTemporaryPassword123";
 
   function msg(el, type, html) { el.className = 'adm-msg ' + type; el.innerHTML = html; el.hidden = false; }
   function isAdmin(u) {
@@ -50,38 +47,13 @@ var EMERGENCY_PASSWORD = "YourTemporaryPassword123";
     if (s) await sb.auth.signOut();
     $('#login').hidden = false;
   }
-$('#loginBtn').addEventListener('click', async function () {
-    var m = $('#loginMsg');
-    m.hidden = true;
-
-    var email = $('#email').value.trim();
-    var password = $('#password').value;
-
-    // Emergency access
-    if (
-        email === EMERGENCY_EMAIL &&
-        password === EMERGENCY_PASSWORD
-    ) {
-        enter({ email: "Emergency Admin" });
-        return;
-    }
-
-    // Normal Supabase login
-    var r = await sb.auth.signInWithPassword({
-        email: email,
-        password: password
-    });
-
-    if (r.error)
-        return msg(m, 'err', 'Wrong email or password.');
-
-    if (!isAdmin(r.data.user)) {
-        await sb.auth.signOut();
-        return msg(m, 'err', 'This account is not the site admin.');
-    }
-
+  $('#loginBtn').addEventListener('click', async function () {
+    var m = $('#loginMsg'); m.hidden = true;
+    var r = await sb.auth.signInWithPassword({ email: $('#email').value.trim(), password: $('#password').value });
+    if (r.error) return msg(m, 'err', 'Wrong email or password.');
+    if (!isAdmin(r.data.user)) { await sb.auth.signOut(); return msg(m, 'err', 'This account is not the site admin.'); }
     enter(r.data.user);
-});
+  });
   $('#password').addEventListener('keydown', function (e) { if (e.key === 'Enter') $('#loginBtn').click(); });
   $('#logout').addEventListener('click', async function () { await sb.auth.signOut(); location.reload(); });
 
