@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-bhV/zGziN4P1gIM8lkwif7zwp0uXqZV0dEpCNP7uaz4=' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://api.web3forms.com https://hacker-news.firebaseio.com https://dev.to https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; frame-src https://www.youtube-nocookie.com; form-action 'self' https://api.web3forms.com; base-uri 'self'; object-src 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Build a Python Wi-Fi Watchdog That Alerts You on Telegram | TechPulse</title>
+  <meta name="description" content="Write a 40-line Python script that checks your router, ESP32 and internet every minute and sends a Telegram alert when something goes down.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://pulsehig.com/a/build-a-python-wi-fi-watchdog-that-alerts-you-on-telegram.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="TechPulse">
+  <meta property="og:title" content="Build a Python Wi-Fi Watchdog That Alerts You on Telegram">
+  <meta property="og:description" content="Write a 40-line Python script that checks your router, ESP32 and internet every minute and sends a Telegram alert when something goes down.">
+  <meta property="og:url" content="https://pulsehig.com/a/build-a-python-wi-fi-watchdog-that-alerts-you-on-telegram.html">
+  <meta property="og:image" content="https://cescfarawvpzmilteufq.supabase.co/storage/v1/object/public/article-images/2026/11/build-a-python-wi-fi-watchdog-that-alerts-you-on-telegram-hc0e0u.webp">
+  <meta property="article:published_time" content="2026-11-24T19:45:35.445+00:00">
+  <meta property="article:section" content="Smart Tech">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="/assets/icon-192.png">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="alternate" type="application/rss+xml" title="TechPulse RSS" href="/rss.xml">
+  <script>try{if(localStorage.getItem("tp_theme")==="dark")document.documentElement.classList.add("dark-theme")}catch(e){}</script>
+  <link rel="stylesheet" href="/css/style.css?v=47d6b918">
+  <link rel="stylesheet" href="/css/extra.css?v=f1d86b38">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Build a Python Wi-Fi Watchdog That Alerts You on Telegram","description":"Write a 40-line Python script that checks your router, ESP32 and internet every minute and sends a Telegram alert when something goes down.","image":["https://cescfarawvpzmilteufq.supabase.co/storage/v1/object/public/article-images/2026/11/build-a-python-wi-fi-watchdog-that-alerts-you-on-telegram-hc0e0u.webp"],"datePublished":"2026-11-24T19:45:35.445+00:00","dateModified":"2026-11-24T19:46:06.931938+00:00","author":{"@type":"Person","name":"TechPulse Team"},"publisher":{"@type":"Organization","name":"TechPulse","logo":{"@type":"ImageObject","url":"https://pulsehig.com/assets/icon-512.png"}},"mainEntityOfPage":"https://pulsehig.com/a/build-a-python-wi-fi-watchdog-that-alerts-you-on-telegram.html"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://pulsehig.com/"},{"@type":"ListItem","position":2,"name":"Articles","item":"https://pulsehig.com/articles.html"},{"@type":"ListItem","position":3,"name":"Build a Python Wi-Fi Watchdog That Alerts You on Telegram","item":"https://pulsehig.com/a/build-a-python-wi-fi-watchdog-that-alerts-you-on-telegram.html"}]}]}</script>
+</head>
+<body data-page="article" data-slug="build-a-python-wi-fi-watchdog-that-alerts-you-on-telegram" data-cat="Smart Tech">
+  <div id="tp-header"></div>
+  <main class="container">
+    <div class="tp-layout">
+      <div><div id="articleRoot"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/c/smart-tech.html">Smart Tech</a> › <a href="/c/smart-tech.html?sub=Coding">Coding</a></nav><article class="single-article"><header class="article-header"><div class="tp-head-badges"><a class="article-category" href="/c/smart-tech.html">🔌 Smart Tech</a><span class="tp-badge tp-kind-project">Project</span></div><h1>Build a Python Wi-Fi Watchdog That Alerts You on Telegram</h1><div class="article-meta"><span>By TechPulse Team</span><span>November 24, 2026</span><span>4 min read</span></div></header><div class="article-excerpt"><p>Write a 40-line Python script that checks your router, ESP32 and internet every minute and sends a Telegram alert when something goes down.</p></div><figure class="tp-figure tp-cover"><img src="https://cescfarawvpzmilteufq.supabase.co/storage/v1/object/public/article-images/2026/11/build-a-python-wi-fi-watchdog-that-alerts-you-on-telegram-hc0e0u.webp" alt="Laptop screen showing a Python script next to a phone displaying a Telegram alert that the router is down" width="1200" height="630" fetchpriority="high" decoding="async"></figure><section class="tp-glance" aria-label="At a glance"><h2>At a glance</h2><div class="tp-g-grid"><div class="tp-g-cell"><span>Skill level</span><b class="tp-skill"><i>●●○</i> Intermediate</b></div><div class="tp-g-cell"><span>Estimated time</span><b>45–60 min</b></div><div class="tp-g-cell"><span>Estimated cost</span><b>0</b></div><div class="tp-g-cell"><span>Safety level</span><b class="tp-safety tp-safety-low">Low</b></div></div><div class="tp-g-lists"><div><span>Tools required</span><ul><li>Computer or Raspberry Pi that stays on</li><li>Python 3.9 or newer</li><li>Text editor (VS Code, Notepad++ or Thonny)</li><li>Telegram account on your phone</li><li>Terminal or command prompt</li></ul></div><div><span>Parts &amp; materials</span><ul><li>Python &quot;requests&quot; library (free)</li><li>Telegram bot token (free, from BotFather)</li></ul></div></div></section><details class="tp-toc" open><summary>In this article</summary><ol><li><a href="#how-it-works">How It Works</a></li><li><a href="#before-you-start-keep-your-token-secret">Before You Start: Keep Your Token Secret</a></li><li><a href="#step-1-create-your-telegram-bot">Step 1: Create Your Telegram Bot</a></li><li><a href="#step-2-install-python-and-the-library">Step 2: Install Python and the Library</a></li><li><a href="#step-3-write-the-script">Step 3: Write the Script</a></li><li><a href="#step-4-test-it">Step 4: Test It</a></li><li><a href="#step-5-run-it-automatically">Step 5: Run It Automatically</a></li><li><a href="#ideas-to-improve-it">Ideas to Improve It</a></li><li><a href="#common-problems">Common Problems</a></li></ol></details><div class="article-content"><p>Your router restarts at night, your ESP32 loses Wi-Fi, or the internet drops while you are away, and you only find out hours later. In this project you will build a small Python watchdog that checks your devices every minute and sends a message to your phone on Telegram as soon as something stops answering. It is about 40 lines of code, it is free, and it runs on any computer or Raspberry Pi.</p>
+<h2 id="how-it-works">How It Works</h2>
+<p>The script tries to open a network connection to each device on your list. If the connection fails three times in a row, the device is marked as down and you get a Telegram message. When it comes back, you get a second message. If the internet itself is down, the alert waits and is sent as soon as the connection returns.</p>
+<div class="tp-table-wrap"><table><thead><tr><th>Check</th><th>Example target</th><th>Port</th></tr></thead><tbody><tr><td>Router</td><td>192.168.1.1</td><td>80</td></tr><tr><td>ESP32 or other device</td><td>192.168.1.50</td><td>80</td></tr><tr><td>Internet</td><td>8.8.8.8</td><td>53</td></tr></tbody></table></div>
+<h2 id="before-you-start-keep-your-token-secret">Before You Start: Keep Your Token Secret</h2>
+<blockquote class="tp-callout tp-warn"><strong>Warning:</strong> Your Telegram bot token works like a password. Anyone who has it can send messages as your bot. Never post it online, never upload the script to GitHub with the token inside, and regenerate it with BotFather if you think it leaked.</blockquote>
+<h2 id="step-1-create-your-telegram-bot">Step 1: Create Your Telegram Bot</h2>
+<ol><li>Open Telegram and search for <strong>@BotFather</strong>.</li><li>Send <code>/newbot</code> and choose a name and a username.</li><li>Copy the token that BotFather gives you.</li><li>Send any message to your new bot.</li><li>Open <code>https://api.telegram.org/bot&lt;YOUR_TOKEN&gt;/getUpdates</code> in a browser and find the number after <code>&quot;chat&quot;:{&quot;id&quot;:</code>. This is your chat ID.</li></ol>
+<p>![BotFather conversation showing the new bot token (token hidden)]</p>
+<figure class="tp-figure"><img src="https://cescfarawvpzmilteufq.supabase.co/storage/v1/object/public/article-images/2026/11/build-a-python-wi-fi-watchdog-that-alerts-you-on-telegram-918qdo.webp" alt="BotFather conversation showing a new Telegram bot being created" width="1200" height="800" loading="lazy" decoding="async"><figcaption>BotFather conversation showing a new Telegram bot being created</figcaption></figure>
+<h2 id="step-2-install-python-and-the-library">Step 2: Install Python and the Library</h2>
+<p>Open a terminal and run:</p>
+<div class="tp-code"><button type="button" class="tp-copy" data-copy-code>Copy</button><pre><code class="lang-bash">pip install requests</code></pre></div>
+<h2 id="step-3-write-the-script">Step 3: Write the Script</h2>
+<p>Create a file called <code>watchdog.py</code> and paste this code. Replace the token, the chat ID and the IP addresses with yours.</p>
+<div class="tp-code"><button type="button" class="tp-copy" data-copy-code>Copy</button><pre><code class="lang-python">import socket
+import time
+import requests
+
+BOT_TOKEN = &quot;YOUR_BOT_TOKEN&quot;
+CHAT_ID = &quot;YOUR_CHAT_ID&quot;
+
+TARGETS = {
+    &quot;Router&quot;: (&quot;192.168.1.1&quot;, 80),
+    &quot;ESP32&quot;: (&quot;192.168.1.50&quot;, 80),
+    &quot;Internet&quot;: (&quot;8.8.8.8&quot;, 53),
+}
+
+CHECK_EVERY = 60      # seconds between checks
+FAILS_BEFORE_ALERT = 3
+
+def is_up(host, port, timeout=3):
+    try:
+        with socket.create_connection((host, port), timeout=timeout):
+            return True
+    except OSError:
+        return False
+
+def send(text):
+    url = f&quot;https://api.telegram.org/bot{BOT_TOKEN}/sendMessage&quot;
+    try:
+        r = requests.post(url, data={&quot;chat_id&quot;: CHAT_ID, &quot;text&quot;: text}, timeout=10)
+        return r.ok
+    except requests.RequestException:
+        return False
+
+fails = {name: 0 for name in TARGETS}
+is_down = {name: False for name in TARGETS}
+pending = []
+
+while True:
+    for name, (host, port) in TARGETS.items():
+        if is_up(host, port):
+            fails[name] = 0
+            if is_down[name]:
+                is_down[name] = False
+                pending.append(f&quot;✅ {name} is back online&quot;)
+        else:
+            fails[name] += 1
+            if fails[name] == FAILS_BEFORE_ALERT:
+                is_down[name] = True
+                pending.append(f&quot;🚨 {name} is DOWN ({host})&quot;)
+
+    # try to deliver waiting messages (works again once internet is back)
+    while pending and send(pending[0]):
+        pending.pop(0)
+
+    time.sleep(CHECK_EVERY)</code></pre></div>
+<blockquote class="tp-callout tp-tip"><strong>Tip:</strong> Give your ESP32 a fixed IP address in your router settings. If the address changes, the watchdog will think the device is down.</blockquote>
+<h2 id="step-4-test-it">Step 4: Test It</h2>
+<ol><li>Run <code>python watchdog.py</code>.</li><li>Unplug your ESP32 for about four minutes.</li><li>You should receive a Telegram alert, then a &quot;back online&quot; message after you plug it in again.</li></ol>
+<p>![Telegram chat showing a DOWN alert followed by a back online message]</p>
+<figure class="tp-figure"><img src="https://cescfarawvpzmilteufq.supabase.co/storage/v1/object/public/article-images/2026/11/build-a-python-wi-fi-watchdog-that-alerts-you-on-telegram-bos0ve.webp" alt="Telegram chat showing a DOWN alert followed by a back online message" width="1200" height="800" loading="lazy" decoding="async"><figcaption>Telegram chat showing a DOWN alert followed by a back online message</figcaption></figure>
+<h2 id="step-5-run-it-automatically">Step 5: Run It Automatically</h2>
+<p>A watchdog is only useful if it is always running.</p>
+<ul><li><strong>Windows:</strong> create a Task Scheduler task that runs at startup.</li><li><strong>Linux or Raspberry Pi:</strong> add it as a <code>systemd</code> service, or use <code>crontab -e</code> with an <code>@reboot</code> line.</li></ul>
+<h2 id="ideas-to-improve-it">Ideas to Improve It</h2>
+<ul><li>Add a daily message at 8:00 saying &quot;everything is fine&quot;</li><li>Check a web page or API with <code>requests.get()</code> instead of a raw port</li><li>Save every outage with date and time in a CSV file</li><li>Add the IP camera or the Home Assistant server to the target list</li></ul>
+<h2 id="common-problems">Common Problems</h2>
+<div class="tp-table-wrap"><table><thead><tr><th>Problem</th><th>Likely cause</th><th>Fix</th></tr></thead><tbody><tr><td>No Telegram message</td><td>Wrong token or chat ID</td><td>Check both, and send a message to the bot first</td></tr><tr><td>Device always shown as down</td><td>Wrong port</td><td>Try port 80, 443 or the one your device uses</td></tr><tr><td>False alerts at night</td><td>Weak Wi-Fi on the device</td><td>Increase <code>FAILS_BEFORE_ALERT</code> to 5</td></tr><tr><td>Script stops after a reboot</td><td>Not set to start automatically</td><td>Use Task Scheduler or systemd</td></tr></tbody></table></div>
+<p>With this base you can watch almost anything on your network. Start with two or three devices, test it for a few days, then grow the list.</p></div><div class="tags-list"><a class="tag" href="/articles.html?q=python">#python</a><a class="tag" href="/articles.html?q=telegram%20bot">#telegram bot</a><a class="tag" href="/articles.html?q=network%20monitoring">#network monitoring</a><a class="tag" href="/articles.html?q=home%20automation">#home automation</a><a class="tag" href="/articles.html?q=esp32">#esp32</a><a class="tag" href="/articles.html?q=raspberry%20pi">#raspberry pi</a><a class="tag" href="/articles.html?q=automation%20script">#automation script</a></div><div class="share-buttons"><span class="share-label">Share:</span><a class="share-btn" href="https://wa.me/?text=Build%20a%20Python%20Wi-Fi%20Watchdog%20That%20Alerts%20You%20on%20Telegram%20https%3A%2F%2Fpulsehig.com%2Fa%2Fbuild-a-python-wi-fi-watchdog-that-alerts-you-on-telegram.html" target="_blank" rel="noopener noreferrer">WhatsApp</a><a class="share-btn" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fpulsehig.com%2Fa%2Fbuild-a-python-wi-fi-watchdog-that-alerts-you-on-telegram.html" target="_blank" rel="noopener noreferrer">Facebook</a><a class="share-btn" href="https://twitter.com/intent/tweet?text=Build%20a%20Python%20Wi-Fi%20Watchdog%20That%20Alerts%20You%20on%20Telegram&amp;url=https%3A%2F%2Fpulsehig.com%2Fa%2Fbuild-a-python-wi-fi-watchdog-that-alerts-you-on-telegram.html" target="_blank" rel="noopener noreferrer">X</a><a class="share-btn" href="https://t.me/share/url?url=https%3A%2F%2Fpulsehig.com%2Fa%2Fbuild-a-python-wi-fi-watchdog-that-alerts-you-on-telegram.html&amp;text=Build%20a%20Python%20Wi-Fi%20Watchdog%20That%20Alerts%20You%20on%20Telegram" target="_blank" rel="noopener noreferrer">Telegram</a><button type="button" class="share-btn" data-copy="https://pulsehig.com/a/build-a-python-wi-fi-watchdog-that-alerts-you-on-telegram.html">Copy link</button></div></article></div><section id="related"></section></div>
+      <aside id="sidebar" aria-label="Sidebar"></aside>
+    </div>
+  </main>
+  <div id="tp-footer"></div>
+  <script src="/js/config.js?v=c884ae58" defer></script>
+  <script src="/js/render.js?v=3c63cfe1" defer></script>
+  <script src="/js/site.js?v=17daa93d" defer></script>
+</body>
+</html>

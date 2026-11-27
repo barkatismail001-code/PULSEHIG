@@ -5,7 +5,87 @@
     <link>https://pulsehig.com/</link>
     <description>Practical guides for home repair, ESP32 projects, electronics, car care and everyday tech.</description>
     <language>en</language>
-    <lastBuildDate>Sun, 22 Nov 2026 21:11:40 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 27 Nov 2026 11:03:29 GMT</lastBuildDate>
+    <item>
+      <title>P0420 Code: Do You Really Need a New Catalytic Converter?</title>
+      <link>https://pulsehig.com/a/p0420-code-do-you-really-need-a-new-catalytic-converter.html</link>
+      <guid isPermaLink="true">https://pulsehig.com/a/p0420-code-do-you-really-need-a-new-catalytic-converter.html</guid>
+      <pubDate>Tue, 24 Nov 2026 20:47:25 GMT</pubDate>
+      <category>Auto</category>
+      <description>P0420 doesn&#39;t always mean a dead catalytic converter. Learn the cheaper causes to check first and how to confirm the diagnosis before spending $1,500.</description>
+    </item>
+    <item>
+      <title>How to Replace a Car Battery Safely in 20 Minutes</title>
+      <link>https://pulsehig.com/a/how-to-replace-a-car-battery-safely-in-20-minutes.html</link>
+      <guid isPermaLink="true">https://pulsehig.com/a/how-to-replace-a-car-battery-safely-in-20-minutes.html</guid>
+      <pubDate>Tue, 24 Nov 2026 20:35:07 GMT</pubDate>
+      <category>Auto</category>
+      <description>Learn how to choose the right battery, disconnect it in the correct order and install the new one safely, with no special skills needed.</description>
+    </item>
+    <item>
+      <title>How to Choose a Cordless Drill: 7 Things That Matter</title>
+      <link>https://pulsehig.com/a/how-to-choose-a-cordless-drill-7-things-that-matter.html</link>
+      <guid isPermaLink="true">https://pulsehig.com/a/how-to-choose-a-cordless-drill-7-things-that-matter.html</guid>
+      <pubDate>Tue, 24 Nov 2026 20:06:07 GMT</pubDate>
+      <category>Tools &amp; Gear</category>
+      <description>Voltage, brushless motors, chuck size and battery capacity: here is what really matters when buying a cordless drill for home projects.</description>
+    </item>
+    <item>
+      <title>Build a Python Wi-Fi Watchdog That Alerts You on Telegram</title>
+      <link>https://pulsehig.com/a/build-a-python-wi-fi-watchdog-that-alerts-you-on-telegram.html</link>
+      <guid isPermaLink="true">https://pulsehig.com/a/build-a-python-wi-fi-watchdog-that-alerts-you-on-telegram.html</guid>
+      <pubDate>Tue, 24 Nov 2026 19:45:35 GMT</pubDate>
+      <category>Smart Tech</category>
+      <description>Write a 40-line Python script that checks your router, ESP32 and internet every minute and sends a Telegram alert when something goes down.</description>
+    </item>
+    <item>
+      <title>Smart Thermostat Won&#39;t Connect to Wi-Fi? 7 Fixes That Work</title>
+      <link>https://pulsehig.com/a/smart-thermostat-wont-connect-to-wi-fi-7-fixes-that-work.html</link>
+      <guid isPermaLink="true">https://pulsehig.com/a/smart-thermostat-wont-connect-to-wi-fi-7-fixes-that-work.html</guid>
+      <pubDate>Tue, 24 Nov 2026 15:40:06 GMT</pubDate>
+      <category>Smart Tech</category>
+      <description>A smart thermostat that keeps going offline is usually a weak Wi-Fi signal, a wrong band or a power issue. Follow these steps to reconnect it.</description>
+    </item>
+    <item>
+      <title>White Powder on Walls? Remove Efflorescence and Stop It</title>
+      <link>https://pulsehig.com/a/white-powder-on-walls-remove-efflorescence-and-stop-it.html</link>
+      <guid isPermaLink="true">https://pulsehig.com/a/white-powder-on-walls-remove-efflorescence-and-stop-it.html</guid>
+      <pubDate>Mon, 23 Nov 2026 09:29:34 GMT</pubDate>
+      <category>Home Repair</category>
+      <description>White powder and peeling paint on a wall are signs of moisture. Learn to clean efflorescence, treat the cause and repaint so it stays away.</description>
+    </item>
+    <item>
+      <title>Washing Machine Won&#39;t Drain? 6 Fixes Before You Call a Pro</title>
+      <link>https://pulsehig.com/a/washing-machine-wont-drain-6-fixes-before-you-call-a-pro.html</link>
+      <guid isPermaLink="true">https://pulsehig.com/a/washing-machine-wont-drain-6-fixes-before-you-call-a-pro.html</guid>
+      <pubDate>Mon, 23 Nov 2026 09:19:39 GMT</pubDate>
+      <category>Home Repair</category>
+      <description>A washing machine that won&#39;t drain is usually caused by a clogged filter, a blocked hose or a stuck pump. Learn to find and fix it safely.</description>
+    </item>
+    <item>
+      <title>Radiator Cold at the Top? How to Bleed It in 10 Minutes</title>
+      <link>https://pulsehig.com/a/radiator-cold-at-the-top-how-to-bleed-it-in-10-minutes.html</link>
+      <guid isPermaLink="true">https://pulsehig.com/a/radiator-cold-at-the-top-how-to-bleed-it-in-10-minutes.html</guid>
+      <pubDate>Mon, 23 Nov 2026 09:09:18 GMT</pubDate>
+      <category>Home Repair</category>
+      <description>A radiator that stays cold at the top has trapped air inside. Learn to bleed it in 10 minutes with a simple key and get full heat back.</description>
+    </item>
+    <item>
+      <title>Dead Outlet? How to Find the Cause and Fix It Safely</title>
+      <link>https://pulsehig.com/a/dead-outlet-how-to-find-the-cause-and-fix-it-safely.html</link>
+      <guid isPermaLink="true">https://pulsehig.com/a/dead-outlet-how-to-find-the-cause-and-fix-it-safely.html</guid>
+      <pubDate>Mon, 23 Nov 2026 08:54:13 GMT</pubDate>
+      <category>Home Repair</category>
+      <description>A dead wall outlet is usually a tripped breaker, a loose wire or a worn socket. Learn to diagnose it step by step and fix it safely.</description>
+    </item>
+    <item>
+      <title>How to Fix a Running Toilet: A Step-by-Step Guide</title>
+      <link>https://pulsehig.com/a/how-to-fix-a-running-toilet-a-step-by-step-guide.html</link>
+      <guid isPermaLink="true">https://pulsehig.com/a/how-to-fix-a-running-toilet-a-step-by-step-guide.html</guid>
+      <pubDate>Sun, 22 Nov 2026 22:06:48 GMT</pubDate>
+      <category>Home Repair</category>
+      <description>Stop wasting water and money. Learn how to diagnose and fix a running toilet by replacing the flapper, fill valve, or adjusting the chain.</description>
+    </item>
     <item>
       <title>Build a Smart ESP32 Water Leak Detector for Under $12</title>
       <link>https://pulsehig.com/a/build-a-smart-esp32-water-leak-detector-for-under-12.html</link>
