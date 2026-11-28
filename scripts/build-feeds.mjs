@@ -31,9 +31,27 @@ async function fetchAll() {
   return out;
 }
 
+/* v10: crawlable article lists. Crawlers (and visitors without JavaScript) see real links;
+   the page scripts replace these blocks with the rich cards as soon as they load. */
+function staticList(list, heading) {
+  if (!list.length) return '';
+  const items = list.map((a) => `<li style="margin:0 0 12px"><a href="${R.articlePath(a.slug)}"><b>${esc(a.title)}</b></a>` +
+    `${a.excerpt ? `<br><span>${esc(a.excerpt)}</span>` : ''}</li>`).join('');
+  return `${heading ? `<h2>${esc(heading)}</h2>` : ''}<ul style="list-style:none;padding:0;margin:0">${items}</ul>`;
+}
+const MARK = /<!--TP:STATIC-->[\s\S]*?<!--\/TP:STATIC-->/;
+function fillMarker(file, html) {
+  const p = path.join(ROOT, file);
+  if (!fs.existsSync(p)) return;
+  const before = fs.readFileSync(p, 'utf8');
+  if (!MARK.test(before)) { console.warn(`[warn] ${file} has no TP:STATIC marker`); return; }
+  const after = before.replace(MARK, () => `<!--TP:STATIC-->${html}<!--/TP:STATIC-->`);
+  if (after !== before) fs.writeFileSync(p, after);
+}
+
 const jsonLd = (o) => JSON.stringify(o).replace(/</g, '\\u003c');
 
-function pageHtml(a) {
+function pageHtml(a, all = []) {
   const url = R.absUrl(R.articlePath(a.slug));
   const img = a.cover_image || R.absUrl('/assets/og-default.png');
   const desc = a.excerpt || a.title;
@@ -90,7 +108,7 @@ function pageHtml(a) {
   <div id="tp-header"></div>
   <main class="container">
     <div class="tp-layout">
-      <div><div id="articleRoot">${R.articleHtml(a)}</div><section id="related"></section></div>
+      <div><div id="articleRoot">${R.articleHtml(a)}</div><section id="related">${staticList(all.filter((x) => x.slug !== a.slug).sort((x, y) => (y.category === a.category) - (x.category === a.category)).slice(0, 4), 'Keep reading')}</section></div>
       <aside id="sidebar" aria-label="Sidebar"></aside>
     </div>
   </main>
@@ -103,7 +121,7 @@ function pageHtml(a) {
 `;
 }
 
-function catPageHtml(c) {
+function catPageHtml(c, all = []) {
   const url = `${CFG.SITE_URL}/c/${c.slug}.html`;
   const title = `${c.name} — Guides, Fixes & Reviews | ${CFG.SITE_NAME}`;
   const ld = {
@@ -152,7 +170,7 @@ function catPageHtml(c) {
       <div class="tp-chips" id="subChips" style="justify-content:flex-start;margin-top:18px"></div>
     </section>
     <div class="tp-section-head" style="margin-top:28px"><h2 id="subTitle">Latest in ${esc(c.name)}</h2></div>
-    <div class="articles-grid" id="list" style="padding:0"></div>
+    <div class="articles-grid" id="list" style="padding:0">${staticList(all.filter((x) => x.category === c.name).slice(0, 12))}</div>
     <div class="tp-more"><button type="button" class="btn-secondary" id="more" hidden>Load more</button></div>
   </main>
   <div id="tp-footer"></div>
@@ -228,20 +246,22 @@ const stamp = (html) => html.replace(/(["'])(\/(?:css|js)\/[\w.-]+)\?v=[\w]+/g, 
 const catDir = path.join(ROOT, 'c');
 fs.rmSync(catDir, { recursive: true, force: true });
 fs.mkdirSync(catDir, { recursive: true });
-for (const c of CFG.CATEGORIES) fs.writeFileSync(path.join(catDir, `${c.slug}.html`), stamp(catPageHtml(c)));
+let articles = [];
+if (!OFFLINE) articles = await fetchAll();          // if this fails nothing below is touched
+for (const c of CFG.CATEGORIES) fs.writeFileSync(path.join(catDir, `${c.slug}.html`), stamp(catPageHtml(c, articles)));
 
 // 2) Article pages, sitemap, RSS
-let articles = [];
 if (!OFFLINE) {
-  articles = await fetchAll();                      // if this fails nothing below is touched
   const dir = path.join(ROOT, 'a');
   fs.rmSync(dir, { recursive: true, force: true }); // rebuilt from scratch every time: no stale or duplicate pages
   if (articles.length) fs.mkdirSync(dir, { recursive: true });
-  for (const a of articles) fs.writeFileSync(path.join(dir, `${a.slug}.html`), stamp(pageHtml(a)));
+  for (const a of articles) fs.writeFileSync(path.join(dir, `${a.slug}.html`), stamp(pageHtml(a, articles)));
   fs.writeFileSync(path.join(ROOT, 'rss.xml'), rss(articles));
   /* Only write sitemap when we have real data — avoids overwriting production sitemap
      with an empty article list during local --offline runs. */
   fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), sitemap(articles));
+  fillMarker('index.html', staticList(articles.slice(0, 10)));
+  fillMarker('articles.html', staticList(articles));
 } else {
   /* --offline: category pages only. Never touch sitemap.xml or rss.xml so the
      production versions built from real data are preserved. */
