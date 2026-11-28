@@ -108,9 +108,10 @@
         i++; continue;
       }
       if ((m = l.match(/^\s*!\[([^\]]*)\]\(([^)\s]+)(?:\s+"([^"]*)")?\)\s*$/))) {
-        var cap = m[3] || m[1];
+        var good = function (t) { return t && t.replace(/[\s.\-_]/g, '').length > 2; };
+        var cap = good(m[3]) ? m[3] : (good(m[1]) ? m[1] : '');
         var imgUrl = safeUrl(m[2]);
-        out.push('<figure class="tp-figure"><img src="' + esc(imgUrl) + '" alt="' + esc(m[1]) + '" width="1200" height="800" loading="lazy" decoding="async">' +
+        out.push('<figure class="tp-figure"><img src="' + esc(imgUrl) + '" alt="' + esc(cap || 'Step-by-step illustration') + '" width="1200" height="800" loading="lazy" decoding="async">' +
           (cap ? '<figcaption>' + esc(cap) + '</figcaption>' : '') + '</figure>');
         i++; continue;
       }

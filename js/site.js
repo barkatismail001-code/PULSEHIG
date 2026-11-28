@@ -1,4 +1,4 @@
-﻿/* TechPulse — shared site script: layout, live-news ticker, data access, helpers.
+/* TechPulse — shared site script: layout, live-news ticker, data access, helpers.
    Load order on every page: config.js, render.js, site.js (all deferred). */
 (function () {
   'use strict';
@@ -403,23 +403,33 @@
       .then(function () { btn.disabled = false; });
   });
 
-  /* ---------- Analytics (GA4) ---------- */
-  function analytics() {
-    if (localStorage.getItem('cookie_consent') !== 'accepted') return; // أضيف بواسطة سكربت الحماية
+  /* ---------- Analytics (GA4, Consent Mode v2) ----------
+     GA loads for everyone with storage DENIED (cookieless pings, so visits are still counted).
+     Cookies are only enabled after the visitor clicks Accept. */
+  var gaLoaded = false;
+  function gtagLoad(granted) {
+    if (gaLoaded) return;
     if (!C.GA_ID || /^(localhost|127\.)/.test(location.hostname) || document.body.getAttribute('data-page') === 'admin') return;
+    gaLoaded = true;
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    window.gtag('consent', 'default', { analytics_storage: granted ? 'granted' : 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
+    window.gtag('js', new Date());
+    window.gtag('config', C.GA_ID, { anonymize_ip: true });
     var s = document.createElement('script');
     s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + C.GA_ID;
     document.head.appendChild(s);
-    window.dataLayer = window.dataLayer || [];
-    window.gtag = function () { window.dataLayer.push(arguments); };
-    window.gtag('js', new Date());
-    window.gtag('config', C.GA_ID, { anonymize_ip: true });
+  }
+  function analytics() {
+    if (!gaLoaded) { gtagLoad(true); return; }
+    if (window.gtag) window.gtag('consent', 'update', { analytics_storage: 'granted' });
   }
 
   /* ---------- Cookie Consent (GDPR) ---------- */
   function initCookieConsent() {
     var consent = localStorage.getItem('cookie_consent');
-    if (consent === 'accepted') { analytics(); return; }
+    if (consent === 'accepted') { gtagLoad(true); return; }
+    gtagLoad(false);
     if (consent === 'rejected') { return; }
     var banner = document.createElement('div');
     banner.innerHTML = '<div style="position:fixed;bottom:0;left:0;right:0;background:#1a1a1a;color:#fff;padding:15px;text-align:center;z-index:9999;font-family:sans-serif;display:flex;justify-content:center;align-items:center;gap:15px;flex-wrap:wrap;font-size:14px;box-shadow:0 -2px 10px rgba(0,0,0,0.5);">' +
